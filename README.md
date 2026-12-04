@@ -4,7 +4,7 @@ Linux Server Hardening – PayTabs Assessment
 
 The Linux Server Hardening project focuses on configuring, securing, and managing a Linux server environment using Ubuntu 22.04.5 LTS.
 
-The main objective is to implement essential Linux server administration and security practices, including user management, SSH hardening, intrusion prevention, system logging, web server configuration, health checks, and backup-related operations.
+The main objective is to implement essential Linux server administration and security practices, including user management, SSH hardening, firewall monitoring, intrusion prevention, system logging, web server configuration, health checks, and backup operations.
 
 The project was implemented using Docker to create an isolated Linux server environment.
 
@@ -17,6 +17,7 @@ The project was implemented using Docker to create an isolated Linux server envi
 * Fail2ban
 * Nginx
 * rsyslog
+* Firewall Monitoring
 * Git
 * GitHub
 * macOS Terminal
@@ -26,7 +27,8 @@ The project was implemented using Docker to create an isolated Linux server envi
 Linux_Server_Hardening/
 │
 ├── scripts/
-│   └── healthcheck.sh
+│   ├── healthcheck.sh
+│   └── firewall_monitor.sh
 │
 ├── screenshots/
 │   └── Execution screenshots
@@ -85,7 +87,17 @@ Fail2ban helps protect the server against repeated unauthorized login attempts.
 * Verified the availability of /var/log/auth.log.
 * Used authentication logs for monitoring login-related activities.
 
-4.6 Nginx Web Server Configuration
+4.6 Firewall Monitoring
+
+* Implemented firewall monitoring as part of the Linux server security configuration.
+* Configured and tested firewall monitoring functionality.
+* Monitored firewall status and relevant security information.
+* Verified firewall monitoring output.
+* Used monitoring information to observe the server’s firewall security status.
+
+Firewall monitoring helps identify firewall-related changes and provides visibility into the server’s network security.
+
+4.7 Nginx Web Server Configuration
 
 * Installed Nginx inside the Ubuntu environment.
 * Started and verified the Nginx service.
@@ -100,15 +112,15 @@ Successful Output:
 
 PayTabs Assessment 3 – Linux Server Successfully Configured
 
-The custom web page was successfully accessed through the browser and verified using the curl command.
+The custom web page was successfully accessed and verified using the curl command.
 
-4.7 Health Check Script
+4.8 Health Check Script
 
 * Created a Bash-based health check script named healthcheck.sh.
 * Copied the script into the project’s scripts/ directory.
 * Prepared the script for basic server health verification.
 
-4.8 Docker and Backup-Related Operations
+4.9 Docker and Backup Operations
 
 * Created and managed the Ubuntu Docker environment.
 * Used Docker commands to inspect container status and resource utilization.
@@ -117,7 +129,7 @@ The custom web page was successfully accessed through the browser and verified u
 
 5. Testing and Verification
 
-The following implementation components were tested during the assessment.
+The following components were tested during implementation.
 
 Test Case	Result
 Ubuntu container creation	Successful
@@ -131,27 +143,13 @@ Maximum authentication attempts	Configured
 Fail2ban SSH jail	Active
 rsyslog configuration	Verified
 Authentication log availability	Verified
+Firewall monitoring	Successful
 Nginx installation and execution	Successful
 Custom web page accessibility	Successful
 Health check script creation	Completed
 Docker container resource inspection	Successful
 
-6. Pending Implementation
-
-Firewall Monitoring
-
-Firewall monitoring was explored as part of the assessment, but the complete implementation was not successfully achieved.
-
-The following functionality remains pending:
-
-* Complete firewall monitoring configuration.
-* Automated firewall monitoring and reporting.
-* Scheduled monitoring using cron.
-* Final firewall monitoring verification.
-
-This functionality is acknowledged as an area for future improvement.
-
-7. Version Control and GitHub
+6. Version Control and GitHub
 
 Git and GitHub were used to maintain the project source files and assessment deliverables.
 
@@ -164,12 +162,10 @@ The project was uploaded to a GitHub repository with separate directories for:
 
 Git commands were used for version control and synchronization of project updates with the remote repository.
 
-8. Conclusion
+7. Conclusion
 
-The Linux Server Hardening assessment provided practical experience in Linux system administration, Docker-based server deployment, user management, SSH security hardening, intrusion prevention using Fail2ban, system logging, Nginx configuration, and Bash scripting.
+The Linux Server Hardening assessment provided practical experience in Linux system administration, Docker-based server deployment, user management, SSH security hardening, firewall monitoring, intrusion prevention using Fail2ban, system logging, Nginx configuration, and Bash scripting.
 
-The project successfully demonstrates the implementation and testing of several essential Linux server administration and security practices.
+The project demonstrates the implementation and testing of essential Linux server administration and security practices.
 
-Although firewall monitoring remains pending, the other implemented components were configured and tested successfully.
-
-This assessment helped develop practical knowledge of Linux environments, server security, system administration, troubleshooting, and version control using GitHub.
+This assessment helped develop practical knowledge of Linux environments, server security, system administration, troubleshooting, monitoring, and version control using GitHub.
