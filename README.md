@@ -1,398 +1,175 @@
-Linux Server Administration, Hardening and Infrastructure Deployment
+Linux Server Hardening – PayTabs Assessment
 
 1. Project Overview
 
-This project demonstrates the deployment, configuration, security hardening and management of a Linux-based server environment.
+The Linux Server Hardening project focuses on configuring, securing, and managing a Linux server environment using Ubuntu 22.04.5 LTS.
 
-The implementation was carried out as part of an IT Administration, DevOps and Infrastructure internship assessment.
+The main objective is to implement essential Linux server administration and security practices, including user management, SSH hardening, intrusion prevention, system logging, web server configuration, health checks, and backup-related operations.
 
-The objective was to create a small server environment that simulates selected aspects of a production infrastructure.
+The project was implemented using Docker to create an isolated Linux server environment.
 
-The project focuses on Linux user administration, SSH security, system logging, intrusion prevention, web server configuration, Docker deployment and basic server health monitoring through automation.
+2. Technologies and Tools Used
 
-Ubuntu Server was deployed inside a Docker container to provide an isolated Linux environment for configuration and testing.
+* Ubuntu 22.04.5 LTS
+* Docker Desktop
+* Linux Shell / Bash Scripting
+* OpenSSH
+* Fail2ban
+* Nginx
+* rsyslog
+* Git
+* GitHub
+* macOS Terminal
 
-Nginx was configured to host a custom webpage, while additional Linux services were configured to demonstrate basic server administration and security practices.
+3. Project Directory Structure
 
-2. Project Objectives
+Linux_Server_Hardening/
+│
+├── scripts/
+│   └── healthcheck.sh
+│
+├── screenshots/
+│   └── Execution screenshots
+│
+├── configuration/
+│   └── Configuration files
+│
+├── documentation/
+│   └── Project documentation
+│
+├── README.md
+└── project detail.md
 
-The main objectives of this project are:
+4. Implementation Details
 
-* Set up a Linux server environment.
-* Create and manage Linux users.
-* Configure administrative privileges.
-* Harden SSH access.
-* Disable direct root SSH login.
-* Configure system logging.
-* Implement SSH intrusion prevention using Fail2ban.
-* Deploy and configure Nginx.
-* Host a custom webpage.
-* Validate web server accessibility.
-* Develop a shell script for server health monitoring.
-* Understand Docker images, containers and port mapping.
-* Document configuration procedures and troubleshooting activities.
+4.1 Ubuntu Server Setup
 
-3. Technologies and Tools Used
+* Created an Ubuntu 22.04.5 LTS environment using Docker.
+* Created and configured a Docker container named linux-server.
+* Configured port mapping between host port 8080 and container port 80.
+* Verified that the Docker container was running successfully.
 
-Operating System: Ubuntu 22.04.5 LTS
+4.2 User Management and Privileges
 
-Containerization: Docker
+* Created a separate administrative user named adminuser.
+* Added the administrative user to the sudo group.
+* Configured administrative privileges.
+* Verified the user’s ability to perform administrative operations.
 
-Web Server: Nginx
+4.3 SSH Security Hardening
 
-Remote Access: OpenSSH
+Configured SSH security settings to improve remote access security.
 
-Logging: rsyslog
+The following configurations were implemented:
 
-Security: Fail2ban
+* Disabled direct root login using PermitRootLogin no.
+* Restricted authentication attempts using MaxAuthTries 3.
+* Configured password authentication.
+* Verified that the SSH service was running.
 
-Automation: Bash Shell Scripting
+These configurations help reduce unauthorized access risks.
 
-Testing Tools: curl, systemctl, journalctl, Docker CLI
+4.4 Fail2ban Configuration
 
-Development Environment: macOS Terminal
+* Installed and configured Fail2ban.
+* Enabled the SSH protection jail.
+* Verified that the SSH jail was active.
+* Configured protection against repeated failed SSH authentication attempts.
 
-4. Infrastructure Environment
+Fail2ban helps protect the server against repeated unauthorized login attempts.
 
-The Linux environment was deployed using Docker Desktop.
+4.5 System Logging
 
-An Ubuntu-based container was created to simulate a standalone Linux server.
+* Configured rsyslog for system log management.
+* Identified and resolved a logging configuration issue.
+* Verified the availability of /var/log/auth.log.
+* Used authentication logs for monitoring login-related activities.
 
-The container provides an isolated environment where Linux users, services, security configurations and web server components can be managed.
+4.6 Nginx Web Server Configuration
 
-The Nginx service runs inside the container and serves a custom HTML webpage.
+* Installed Nginx inside the Ubuntu environment.
+* Started and verified the Nginx service.
+* Configured a custom web page.
+* Exposed the web server through Docker port mapping.
 
-The container’s internal HTTP port is mapped to port 8080 on the host machine.
-
-This allows the hosted webpage to be accessed from the host system using:
+Testing URL:
 
 http://localhost:8080
 
-The Docker deployment also provides an opportunity to understand container lifecycle management and application port mapping.
-
-5. Linux User Management
-
-User administration is an important aspect of server security.
-
-A dedicated administrative account named adminuser was created.
-
-The account was provided with sudo privileges to perform administrative operations without requiring direct root login.
-
-A separate application account named appuser is part of the required server user-management configuration.
-
-User management can be verified using:
-
-id adminuser
-
-To verify administrative privileges:
-
-sudo -l -U adminuser
-
-User creation and privilege configuration are performed using standard Linux account administration commands.
-
-6. SSH Configuration and Security Hardening
-
-SSH provides secure remote access to Linux servers.
-
-The SSH service was configured with security restrictions to reduce unauthorized access attempts.
-
-The following security settings were applied:
-
-* Direct root SSH login was disabled.
-* Maximum authentication attempts were restricted.
-* Password authentication was configured for the assessment environment.
-* Administrative access was provided through a non-root account.
-
-The SSH configuration file is:
-
-/etc/ssh/sshd_config
-
-Important configuration parameters include:
-
-PermitRootLogin no
-MaxAuthTries 3
-PasswordAuthentication yes
-
-After configuration changes, the SSH service was restarted and its status was checked.
-
-SSH service status can be verified using:
-
-systemctl status ssh
-
-The configuration can also be inspected using:
-
-grep -E 'PermitRootLogin|MaxAuthTries|PasswordAuthentication' /etc/ssh/sshd_config
-
-Note: Password authentication was retained in this assessment environment. SSH key-based authentication and a formal password policy are additional hardening requirements that should be completed and verified before claiming full compliance.
-
-7. System Logging Configuration
-
-System logging is essential for monitoring server activity and investigating security-related events.
-
-rsyslog was configured to manage system log messages.
-
-During the configuration process, a logging-related issue involving the imklog module was identified and corrected by disabling the problematic module configuration.
-
-The authentication log file was verified after correcting the logging configuration.
-
-Important log file:
-
-/var/log/auth.log
-
-The file can be inspected using:
-
-tail -f /var/log/auth.log
-
-The rsyslog service can be checked using:
-
-systemctl status rsyslog
-
-These logs help administrators investigate authentication activity and identify potential security issues.
-
-8. Intrusion Prevention Using Fail2ban
-
-Fail2ban was configured to provide basic protection against repeated unauthorized SSH login attempts.
-
-It monitors authentication logs and identifies suspicious login activity based on configured rules.
-
-The SSH jail was enabled to monitor SSH authentication attempts.
-
-The service can be checked using:
-
-systemctl status fail2ban
-
-The jail status can be inspected using:
-
-fail2ban-client status sshd
-
-Fail2ban provides an additional security layer by helping prevent repeated authentication attempts from suspicious sources.
-
-9. Nginx Web Server Configuration
-
-Nginx was installed and configured as the web server inside the Ubuntu environment.
-
-A custom HTML webpage was created and configured as the default website.
-
-The webpage displays the following message:
+Successful Output:
 
 PayTabs Assessment 3 – Linux Server Successfully Configured
 
-The Nginx service was started and verified.
+The custom web page was successfully accessed through the browser and verified using the curl command.
 
-Service status can be checked using:
+4.7 Health Check Script
 
-systemctl status nginx
+* Created a Bash-based health check script named healthcheck.sh.
+* Copied the script into the project’s scripts/ directory.
+* Prepared the script for basic server health verification.
 
-The hosted webpage was tested using:
+4.8 Docker and Backup-Related Operations
 
-curl http://localhost
+* Created and managed the Ubuntu Docker environment.
+* Used Docker commands to inspect container status and resource utilization.
+* Verified container execution and service accessibility.
+* Maintained the Docker image and container environment for the assessment.
 
-The application was also accessed through the host machine using the configured Docker port mapping:
+5. Testing and Verification
 
-curl http://localhost:8080
+The following implementation components were tested during the assessment.
 
-The successful response confirms that Nginx is serving the configured webpage through the mapped port.
+Test Case	Result
+Ubuntu container creation	Successful
+Docker container execution	Successful
+Port mapping configuration	Verified
+Administrative user creation	Successful
+Sudo privileges	Verified
+SSH service configuration	Successful
+Root login restriction	Configured
+Maximum authentication attempts	Configured
+Fail2ban SSH jail	Active
+rsyslog configuration	Verified
+Authentication log availability	Verified
+Nginx installation and execution	Successful
+Custom web page accessibility	Successful
+Health check script creation	Completed
+Docker container resource inspection	Successful
 
-10. Docker Deployment
+6. Pending Implementation
 
-Docker was used to create and manage the Linux server environment.
+Firewall Monitoring
 
-The deployment demonstrates the use of Docker images and containers to create isolated execution environments.
+Firewall monitoring was explored as part of the assessment, but the complete implementation was not successfully achieved.
 
-An Ubuntu-based container was created and configured with the required Linux services.
+The following functionality remains pending:
 
-The container was named:
+* Complete firewall monitoring configuration.
+* Automated firewall monitoring and reporting.
+* Scheduled monitoring using cron.
+* Final firewall monitoring verification.
 
-linux-server
+This functionality is acknowledged as an area for future improvement.
 
-A custom Docker image was also maintained:
+7. Version Control and GitHub
 
-linux-server-backup:v1
+Git and GitHub were used to maintain the project source files and assessment deliverables.
 
-The Nginx service runs on port 80 inside the container.
+The project was uploaded to a GitHub repository with separate directories for:
 
-Docker maps the host port 8080 to the container port 80.
+* Scripts
+* Screenshots
+* Configuration files
+* Documentation
 
-This mapping makes the website accessible through the host machine.
+Git commands were used for version control and synchronization of project updates with the remote repository.
 
-Useful Docker commands:
+8. Conclusion
 
-Check running containers:
+The Linux Server Hardening assessment provided practical experience in Linux system administration, Docker-based server deployment, user management, SSH security hardening, intrusion prevention using Fail2ban, system logging, Nginx configuration, and Bash scripting.
 
-docker ps
+The project successfully demonstrates the implementation and testing of several essential Linux server administration and security practices.
 
-Inspect container details:
+Although firewall monitoring remains pending, the other implemented components were configured and tested successfully.
 
-docker inspect linux-server
-
-View container logs:
-
-docker logs linux-server
-
-View resource utilization:
-
-docker stats --no-stream linux-server
-
-Check port mapping:
-
-docker port linux-server
-
-These commands help administrators monitor and manage containerized services.
-
-11. Server Health Monitoring and Automation
-
-A shell script named healthcheck.sh was developed to automate basic server health checks.
-
-The purpose of the script is to collect useful system information and display it in a readable report.
-
-The script is maintained inside the scripts/ directory.
-
-The intended health report includes:
-
-* Server hostname.
-* System uptime.
-* CPU utilization.
-* Memory utilization.
-* Disk utilization.
-* Top five memory-consuming processes.
-* Nginx service status.
-
-The script helps reduce the need to execute multiple monitoring commands manually.
-
-It can be executed using:
-
-bash scripts/healthcheck.sh
-
-The script can also be made executable using:
-
-chmod +x scripts/healthcheck.sh
-
-Then run:
-
-./scripts/healthcheck.sh
-
-12. Network and Service Troubleshooting
-
-Troubleshooting is an important part of Linux infrastructure administration.
-
-During the deployment, service configuration and port mapping issues were investigated and corrected.
-
-The following commands are useful for diagnosing infrastructure problems.
-
-Check service status:
-
-systemctl status nginx
-
-Inspect service logs:
-
-journalctl -u nginx
-
-Check listening ports:
-
-ss -tulpn
-
-Test website accessibility:
-
-curl -I http://localhost
-
-Check container status:
-
-docker ps
-
-Inspect container logs:
-
-docker logs linux-server
-
-Troubleshooting Scenario
-
-Problem: The hosted website is not accessible from the host machine.
-
-Investigation:
-
-The Nginx service status was checked to confirm whether the web server was running.
-
-The container status was inspected to ensure that the Linux environment was active.
-
-The Docker port mapping was checked to confirm that the host HTTP port was correctly forwarded to the container’s web server port.
-
-The webpage was then tested using curl.
-
-Resolution:
-
-The Docker container and Nginx service were verified, and the port mapping was configured to expose the website through host port 8080.
-
-The webpage became accessible using:
-
-http://localhost:8080
-
-13. Monitoring and Infrastructure Maintenance
-
-The assessment includes monitoring requirements for CPU, memory, disk, network utilization, uptime and selected system services.
-
-The environment also provides a foundation for integrating monitoring tools such as Node Exporter, Prometheus and Grafana.
-
-These tools can be used to collect, visualize and analyze infrastructure metrics.
-
-Node Exporter exposes Linux system metrics, while Prometheus collects metrics and Grafana provides dashboard visualization.
-
-Only monitoring components actually installed and configured should be considered completed deployment features.
-
-14. Project Structure
-
-The repository is organized into separate directories to maintain configuration files, scripts, documentation and supporting evidence.
-
-scripts/
-
-Contains the server health monitoring shell script.
-
-configuration/
-
-Contains supporting configuration files used during server setup and hardening.
-
-documentation/
-
-Contains installation procedures, configuration explanations and infrastructure notes.
-
-screenshots/
-
-Contains screenshots demonstrating configuration, service status, Docker deployment and validation results.
-
-README.md
-
-Provides an overview of the project, installation instructions and operational documentation.
-
-15. Security Considerations
-
-The implementation demonstrates several fundamental Linux security practices.
-
-These include:
-
-* Restricting direct root SSH access.
-* Limiting SSH authentication attempts.
-* Using a dedicated administrative account.
-* Enabling sudo-based administration.
-* Monitoring authentication logs.
-* Using Fail2ban for SSH intrusion prevention.
-* Separating the Linux environment through Docker containerization.
-
-A production environment would additionally require verified firewall rules, SSH key-only authentication, a formal password policy, regular security updates, TLS configuration and centralized monitoring.
-
-16. Limitations
-
-This project is a proof of concept developed for an infrastructure administration assessment.
-
-The Linux environment runs inside Docker rather than on a dedicated physical or cloud-based virtual machine.
-
-The in-memory and container-based environment is intended for learning and demonstration.
-
-Some production infrastructure features, including complete monitoring dashboards, HTTPS deployment and formal firewall enforcement, require separate implementation and validation.
-
-17. Conclusion
-
-This project demonstrates practical Linux system administration and infrastructure configuration.
-
-It provides hands-on experience with Linux user management, SSH security, system logging, intrusion prevention, Nginx web hosting, shell scripting and Docker container management.
-
-The implementation also demonstrates how different infrastructure components work together to create and maintain a basic server environment.
-
-The project helped develop practical knowledge of server configuration, service management, troubleshooting and infrastructure security.
+This assessment helped develop practical knowledge of Linux environments, server security, system administration, troubleshooting, and version control using GitHub.
