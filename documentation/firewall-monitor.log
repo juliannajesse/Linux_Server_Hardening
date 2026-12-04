@@ -1,0 +1,72 @@
+===================================
+Firewall Monitoring Report
+Date: Fri Dec  4 05:42:52 UTC 2026
+
+UFW STATUS:
+Status: inactive
+
+IPTABLES RULES AND PACKET COUNTERS:
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+FAIL2BAN STATUS:
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+
+Monitoring completed at Fri Dec  4 05:42:53 UTC 2026
+===================================
+===================================
+Firewall Monitoring Report
+Date: Fri Dec  4 05:51:08 UTC 2026
+
+UFW STATUS:
+Status: inactive
+
+IPTABLES RULES AND PACKET COUNTERS:
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+FAIL2BAN STATUS:
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+
+Monitoring completed at Fri Dec  4 05:51:08 UTC 2026
+===================================
+===================================
+Firewall Monitoring Report
+Date: Fri Dec  4 05:58:22 UTC 2026
+
+UFW STATUS:
+Status: inactive
+
+IPTABLES RULES AND PACKET COUNTERS:
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+FAIL2BAN STATUS:
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+
+Monitoring completed at Fri Dec  4 05:58:22 UTC 2026
+===================================
